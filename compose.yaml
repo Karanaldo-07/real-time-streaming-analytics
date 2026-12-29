@@ -1,5 +1,12 @@
 services:
+  volume-init:
+    image: busybox:1.37
+    command: ["chown","1000:1000","/data"]
+    volumes: ["brokerdata:/data"]
+    network_mode: none
   broker:
+    depends_on:
+      volume-init: {condition: service_completed_successfully}
     image: apache/kafka:3.9.1
     environment:
       KAFKA_NODE_ID: 1
