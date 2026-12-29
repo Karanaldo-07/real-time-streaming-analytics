@@ -1,5 +1,5 @@
 fastapi==0.170.1
-httpx==0.29.0
+httpx2==2.18.4
 kafka-python==2.2.15
 plotly==7.3.0
 psycopg[binary]==3.3.11

@@ -73,7 +73,7 @@ Observe the dashboard as the consumer drains the backlog. The watch process stay
 
 All 90 dwell times above 150 seconds occurred on Transfer. The local in-memory ledger processed 64,664 input records/s with a 0.730 ms median batch of up to 60 records in one run. Timings cover apply and commit only. The distributed path logs processing time separately. In the [first successful consumer and replay checks](https://github.com/Karanaldo-07/real-time-streaming-analytics/actions/runs/52459824233), the cold 180-record batch took 3,213 ms. The next four full batches took 215–290 ms through offset commit. The 27-record tail took 179 ms. The second group replayed 927 offsets without changing totals. The subsequent HTTP probe in that run raced server startup, prompting a bounded readiness check.
 
-[Machine-readable run](report.json) · Local pytest — 5 passed, 1 warning in 0.58s. Browser checks covered desktop interaction and narrow screen width.
+[Machine-readable run](report.json) · Local pytest — 5 passed with warnings treated as errors. Browser checks covered desktop interaction and narrow screen width.
 
 **Limitations** — Simulated inputs, no production throughput estimate. Spark runs in local mode within the worker. A crash after publishing an exception may repeat its Kafka key. The broker is single-node and the isolated Compose network uses trust authentication. Never expose it. IDs and timestamps cover one fixture day.
 

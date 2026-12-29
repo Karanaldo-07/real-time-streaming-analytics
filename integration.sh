@@ -2,6 +2,7 @@
 set -eu
 docker compose config -q
 docker compose build worker
+docker run --rm --network none bag-worker:local python -m pytest -q -p no:cacheprovider
 docker compose up -d --wait store broker
 docker compose run --rm worker python broker.py produce
 docker compose run --rm worker python broker.py once
