@@ -1,0 +1,162 @@
+{
+  "counts": {
+    "accepted": 900,
+    "duplicate": 9,
+    "invalid": 9,
+    "late": 9
+  },
+  "windows": [
+    {
+      "belt": "North",
+      "start": 1735689600,
+      "bags": 50,
+      "slow": 0,
+      "mean": 91.3,
+      "delta": 50
+    },
+    {
+      "belt": "South",
+      "start": 1735689600,
+      "bags": 50,
+      "slow": 0,
+      "mean": 95.5,
+      "delta": 50
+    },
+    {
+      "belt": "Transfer",
+      "start": 1735689600,
+      "bags": 50,
+      "slow": 0,
+      "mean": 93.1,
+      "delta": 50
+    },
+    {
+      "belt": "North",
+      "start": 1735689900,
+      "bags": 50,
+      "slow": 0,
+      "mean": 96.5,
+      "delta": 0
+    },
+    {
+      "belt": "South",
+      "start": 1735689900,
+      "bags": 50,
+      "slow": 0,
+      "mean": 91.9,
+      "delta": 0
+    },
+    {
+      "belt": "Transfer",
+      "start": 1735689900,
+      "bags": 50,
+      "slow": 0,
+      "mean": 96.1,
+      "delta": 0
+    },
+    {
+      "belt": "North",
+      "start": 1735690200,
+      "bags": 50,
+      "slow": 0,
+      "mean": 92.9,
+      "delta": 0
+    },
+    {
+      "belt": "South",
+      "start": 1735690200,
+      "bags": 50,
+      "slow": 0,
+      "mean": 97.1,
+      "delta": 0
+    },
+    {
+      "belt": "Transfer",
+      "start": 1735690200,
+      "bags": 50,
+      "slow": 44,
+      "mean": 192.5,
+      "delta": 0
+    },
+    {
+      "belt": "North",
+      "start": 1735690500,
+      "bags": 50,
+      "slow": 0,
+      "mean": 95.9,
+      "delta": 0
+    },
+    {
+      "belt": "South",
+      "start": 1735690500,
+      "bags": 50,
+      "slow": 0,
+      "mean": 93.5,
+      "delta": 0
+    },
+    {
+      "belt": "Transfer",
+      "start": 1735690500,
+      "bags": 50,
+      "slow": 46,
+      "mean": 197.7,
+      "delta": 0
+    },
+    {
+      "belt": "North",
+      "start": 1735690800,
+      "bags": 50,
+      "slow": 0,
+      "mean": 92.3,
+      "delta": 0
+    },
+    {
+      "belt": "South",
+      "start": 1735690800,
+      "bags": 50,
+      "slow": 0,
+      "mean": 94.3,
+      "delta": 0
+    },
+    {
+      "belt": "Transfer",
+      "start": 1735690800,
+      "bags": 50,
+      "slow": 0,
+      "mean": 91.9,
+      "delta": 0
+    },
+    {
+      "belt": "North",
+      "start": 1735691100,
+      "bags": 50,
+      "slow": 0,
+      "mean": 95.3,
+      "delta": 0
+    },
+    {
+      "belt": "South",
+      "start": 1735691100,
+      "bags": 50,
+      "slow": 0,
+      "mean": 92.9,
+      "delta": 0
+    },
+    {
+      "belt": "Transfer",
+      "start": 1735691100,
+      "bags": 50,
+      "slow": 0,
+      "mean": 94.9,
+      "delta": 0
+    }
+  ],
+  "offsets": {
+    "0": 308,
+    "1": 308,
+    "2": 308
+  },
+  "rows_per_second": 64664,
+  "median_batch_ms": 0.73,
+  "mode": "In-memory SQLite replay"
+}

@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Baggage control room</title>
+    <script src="/plotly.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f5f8;
+        color: #102e42;
+        font:
+          15px/1.5 "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      header {
+        color: white;
+        background: #102e42;
+      }
+      main,
+      .wrap {
+        max-width: 1280px;
+        margin: auto;
+        padding: 22px 4%;
+      }
+      .line,
+      nav,
+      .controls,
+      .kpis,
+      .charts {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .line {
+        justify-content: space-between;
+      }
+      .stamp,
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+      }
+      .stamp {
+        opacity: 0.8;
+      }
+      h1 {
+        font-size: clamp(29px, 4vw, 42px);
+        letter-spacing: -1.2px;
+        margin: 13px 0 5px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0 0 10px;
+      }
+      nav {
+        gap: 24px;
+      }
+      a,
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      a {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      nav button {
+        padding: 9px 0;
+        border: none;
+        background: none;
+        color: #ccd4df;
+        border-bottom: 3px solid transparent;
+      }
+      nav .active {
+        color: white;
+        border-bottom-color: white;
+      }
+      header .wrap {
+        padding-bottom: 0;
+      }
+      a {
+        color: white;
+        font-size: 13px;
+      }
+      label {
+        display: grid;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        background: white;
+        border: 1px solid #c3ccd6;
+        border-radius: 6px;
+        padding: 9px 12px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 140px;
+      }
+      input[type="range"] {
+        width: 250px;
+        accent-color: #0b796b;
+      }
+      input[type="number"] {
+        width: 150px;
+      }
+      .controls {
+        margin-bottom: 18px;
+        align-items: end;
+      }
+      .card,
+      .kpi,
+      article {
+        background: white;
+        border: 1px solid #dce2ea;
+        border-radius: 12px;
+        padding: 18px;
+        min-width: 0;
+      }
+      .kpi {
+        flex: 1 1 155px;
+        border-top: 3px solid #0b796b;
+      }
+      .kpi b {
+        display: block;
+        font-size: 29px;
+        letter-spacing: -0.7px;
+        font-variant-numeric: tabular-nums;
+      }
+      .muted,
+      small {
+        color: #536277;
+        font-size: 13px;
+      }
+      .charts {
+        align-items: stretch;
+        margin: 16px 0;
+      }
+      .card {
+        flex: 1 1 365px;
+      }
+      .plot {
+        height: 267px;
+      }
+      article {
+        overflow: auto;
+        margin: 16px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        white-space: nowrap;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 9px 12px;
+        border-bottom: 1px solid #e5eaf0;
+      }
+      th {
+        background: #f3f6fa;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      .note {
+        border-left: 4px solid #0b796b;
+        padding: 10px 15px;
+        margin: 16px 0;
+        background: #fff;
+      }
+      button.go {
+        background: #0b796b;
+        color: white;
+        border: none;
+      }
+      output {
+        display: block;
+        padding-top: 12px;
+        white-space: pre-wrap;
+      }
+      .error {
+        color: #992e20;
+      }
+      summary {
+        cursor: pointer;
+      }
+      footer {
+        padding: 12px 0 32px;
+      }
+      nav button {
+        border-radius: 0;
+      }
+      button:focus-visible {
+        outline: 3px solid #e2a044;
+      }
+      body {
+        background: #edf3f4;
+      }
+      header {
+        border-top: 6px solid #e9ab49;
+      }
+      .wrap {
+        padding-bottom: 20px !important;
+      }
+      h1 {
+        font-weight: 500;
+      }
+      .kpi {
+        border-radius: 3px;
+      }
+      .stamp {
+        color: #ffcc75;
+      }
+      .card {
+        border-radius: 4px;
+      }
+      .note {
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="line">
+          <span class="eyebrow">Airside operations / Simulated events</span
+          ><span class="stamp">Five-minute windows</span>
+        </div>
+        <h1>Baggage control room</h1>
+      </div>
+    </header>
+    <main>
+      <div class="line controls">
+        <label
+          >Conveyor<select id="belt">
+            <option>All</option>
+            <option>Transfer</option>
+            <option>North</option>
+            <option>South</option>
+          </select></label
+        >
+        <div id="mode"></div>
+        <button id="reload">Refresh counts</button>
+      </div>
+      <div id="view"></div>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        view = $("view"),
+        ink = "#102e42",
+        a = "#0b796b",
+        b = "#da7224",
+        fmt = (x) => x.toLocaleString("en-US", { maximumFractionDigits: 2 }),
+        pct = (x) => (100 * x).toFixed(1) + "%",
+        esc = (x) =>
+          String(x)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;");
+      const cards = (rows) =>
+        '<div class="kpis">' +
+        rows
+          .map(
+            ([name, value, hint]) =>
+              '<div class="kpi"><span class="muted">' +
+              name +
+              "</span><b>" +
+              value +
+              "</b><small>" +
+              hint +
+              "</small></div>",
+          )
+          .join("") +
+        "</div>";
+      function charts(x, y) {
+        return (
+          '<div class="charts">' +
+          [x, y]
+            .map(
+              (z, i) =>
+                '<div class="card"><h2>' +
+                z +
+                '</h2><div class="plot" id="p' +
+                i +
+                '"></div></div>',
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function table(title, cols, rows) {
+        return (
+          "<article><h2>" +
+          title +
+          "</h2><table><thead><tr>" +
+          cols.map((c) => "<th>" + esc(c) + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          rows
+            .map(
+              (r) =>
+                "<tr>" +
+                r.map((v) => "<td>" + esc(v) + "</td>").join("") +
+                "</tr>",
+            )
+            .join("") +
+          "</tbody></table></article>"
+        );
+      }
+      function plot(i, data, more = {}) {
+        Plotly.react(
+          "p" + i,
+          data,
+          {
+            font: { family: "Segoe UI, Arial", color: ink },
+            margin: { l: 52, r: 22, t: 10, b: 50 },
+            colorway: [a, b, "#64748b", "#a58134"],
+            legend: { orientation: "h", y: -0.22 },
+            yaxis: { gridcolor: "#e5eaf0", rangemode: "tozero" },
+            ...more,
+          },
+          { displayModeBar: false, responsive: true },
+        );
+      }
+      function series(name, x, y, type = "bar") {
+        return { name, x, y, type, mode: "lines+markers", marker: { size: 5 } };
+      }
+
+      async function apiCall(url, data) {
+        const r = await fetch(
+          url,
+          data
+            ? {
+                method: "POST",
+                headers:
+                  data instanceof FormData
+                    ? {}
+                    : { "Content-Type": "application/json" },
+                body: data instanceof FormData ? data : JSON.stringify(data),
+              }
+            : {},
+        );
+        if (!r.ok) {
+          let e = await r.json().catch(() => ({}));
+          throw Error(
+            typeof e.detail === "string"
+              ? e.detail
+              : "Check your input fields.",
+          );
+        }
+        return r.json();
+      }
+      async function action(id, fn) {
+        const el = $(id);
+        el.innerHTML = "Working…";
+        try {
+          await fn(el);
+        } catch (e) {
+          el.innerHTML = '<span class="error">' + esc(e.message) + "</span>";
+        }
+      }
+      let d;
+      function render() {
+        $("belt").onchange = draw;
+        $("reload").onclick = refresh;
+        draw();
+        refresh();
+        setInterval(refresh, 10000);
+      }
+      async function refresh() {
+        try {
+          const x = await apiCall("/live");
+          if (x.mode) d = x;
+          draw();
+        } catch (e) {
+          $("mode").textContent = "Update failed · showing last snapshot";
+        }
+      }
+      function draw() {
+        const w = d.windows.filter(
+          (x) => $("belt").value === "All" || x.belt === $("belt").value,
+        );
+        const sum = (k) => w.reduce((s, x) => s + x[k], 0),
+          t = (x) => new Date(x * 1000).toISOString().slice(11, 16);
+        $("mode").textContent = d.mode;
+        const c = d.counts;
+        view.innerHTML =
+          cards([
+            ["Bags processed", sum("bags"), "Selected conveyors"],
+            ["Over 150 seconds", sum("slow"), "Selected conveyors"],
+            ["Duplicate events", c.duplicate || 0, "All conveyors"],
+            [
+              "Dead letters",
+              (c.invalid || 0) + (c.late || 0),
+              "All · invalid and late",
+            ],
+          ]) +
+          charts("Mean dwell · seconds", "Delayed bags per window") +
+          '<div class="note">All belts · ' +
+          (c.late || 0) +
+          " scans arrived beyond the two-minute allowance and " +
+          (c.invalid || 0) +
+          " failed validation. Offsets by partition · " +
+          esc(JSON.stringify(d.offsets)) +
+          "</div>" +
+          table(
+            "Window detail",
+            [
+              "UTC",
+              "Conveyor",
+              "Bags",
+              "Delayed",
+              "Mean seconds",
+              "Volume change",
+            ],
+            w
+              .slice(-9)
+              .reverse()
+              .map((x) => [
+                t(x.start),
+                x.belt,
+                x.bags,
+                x.slow,
+                x.mean,
+                x.delta,
+              ]),
+          );
+        ["mean", "slow"].forEach((k, i) =>
+          plot(
+            i,
+            [...new Set(w.map((x) => x.belt))].map((name) => {
+              let q = w.filter((x) => x.belt === name);
+              return series(
+                name,
+                q.map((x) => t(x.start)),
+                q.map((x) => x[k]),
+                i ? "bar" : "scatter",
+              );
+            }),
+            { margin: { l: 50, r: 15, t: 5, b: 68 } },
+          ),
+        );
+      }
+      apiCall("/report")
+        .then((x) => {
+          d = x;
+          render();
+          $("view").insertAdjacentHTML(
+            "beforeend",
+            '<span id="ready" style="display:block;width:1px;height:1px"></span>',
+          );
+        })
+        .catch((e) => {
+          $("view").textContent = e.message;
+        });
+    </script>
+  </body>
+</html>

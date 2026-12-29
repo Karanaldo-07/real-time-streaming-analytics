@@ -1,0 +1,9 @@
+fastapi==0.170.1
+httpx==0.29.0
+kafka-python==2.2.15
+plotly==7.3.0
+psycopg[binary]==3.3.11
+pydantic==2.14.4
+pytest==9.2.0
+requests==2.34.2
+uvicorn==0.58.0
